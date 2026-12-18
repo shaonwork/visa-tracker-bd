@@ -1,0 +1,640 @@
+{
+ "countries": [
+  {
+   "code": "IN",
+   "name_en": "India",
+   "name_bn": "ভারত",
+   "flag": "🇮🇳",
+   "checkMode": "manual-captcha",
+   "portal": {
+    "name": "Indian Visa Online — Visa Status Enquiry + IVAC PassTrack",
+    "url": "https://indianvisaonline.gov.in/visa/StatusEnquiry",
+    "deliveryUrl": "https://www.ivacbd.com/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^BGD[A-Za-z0-9]{6,}$",
+     "hint": "BGD দিয়ে শুরু হওয়া আইডি"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "অফিসিয়াল Indian Visa Online পোর্টালে যান",
+    "Application ID (BGD…) ও Passport নম্বর দিন",
+    "Captcha নিজে পূরণ করে status দেখুন",
+    "পাসপোর্ট ডেলিভারির জন্য IVAC PassTrack-এ একই তথ্য দিয়ে check করুন"
+   ],
+   "statusSteps": [
+    "Application Submitted",
+    "Under Process",
+    "Granted / Rejected",
+    "Passport Ready at IVAC",
+    "Delivered"
+   ],
+   "notes": "Official enquiry page requires a captcha solved by the applicant; no public API. Integration point: lib/adapters/india.js — wire only an official, captcha-free endpoint if one is ever published."
+  },
+  {
+   "code": "SA",
+   "name_en": "Saudi Arabia",
+   "name_bn": "সৌদি আরব",
+   "flag": "🇸🇦",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "KSA Visa / Enjazit",
+    "url": "https://visa.mofa.gov.sa/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "Enjazit application no."
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    },
+    {
+     "key": "nationality",
+     "label_en": "Nationality",
+     "label_bn": "জাতীয়তা",
+     "required": false,
+     "pattern": "^[A-Za-z ]{2,40}$",
+     "hint": "Bangladesh"
+    }
+   ],
+   "steps": [
+    "KSA Visa পোর্টালে যান",
+    "Application number ও passport দিয়ে enquiry করুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Under Review",
+    "Visa Issued",
+    "Printed"
+   ],
+   "notes": "Enquiry is behind the MOFA portal flow; no public API."
+  },
+  {
+   "code": "QA",
+   "name_en": "Qatar",
+   "name_bn": "কাতার",
+   "flag": "🇶🇦",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Qatar MOI — Visa Inquiry",
+    "url": "https://portal.moi.gov.qa/"
+   },
+   "fields": [
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    },
+    {
+     "key": "nationality",
+     "label_en": "Nationality",
+     "label_bn": "জাতীয়তা",
+     "required": false,
+     "pattern": "^[A-Za-z ]{2,40}$",
+     "hint": "Bangladesh"
+    }
+   ],
+   "steps": [
+    "MOI পোর্টালে Visa Inquiry খুলুন",
+    "Passport নম্বর ও জাতীয়তা দিয়ে check করুন"
+   ],
+   "statusSteps": [
+    "Applied",
+    "Under Process",
+    "Approved",
+    "Issued"
+   ],
+   "notes": "MOI inquiry is interactive on their portal; we link out rather than scrape."
+  },
+  {
+   "code": "AE",
+   "name_en": "UAE",
+   "name_bn": "সংযুক্ত আরব আমিরাত",
+   "flag": "🇦🇪",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "ICP UAE — Visa Status",
+    "url": "https://icp.gov.ae/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9/-]{6,}$",
+     "hint": "File / application number"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "ICP পোর্টালে যান",
+    "File number / passport দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Under Process",
+    "Approved",
+    "Issued"
+   ],
+   "notes": "ICP services require their own session flow."
+  },
+  {
+   "code": "MY",
+   "name_en": "Malaysia",
+   "name_bn": "মালয়েশিয়া",
+   "flag": "🇲🇾",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Malaysia eVISA",
+    "url": "https://malaysiavisa.imi.gov.my/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "eVISA reference"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "eVISA অ্যাকাউন্টে login করুন",
+    "Application status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Processing",
+    "Approved",
+    "eVISA Issued"
+   ],
+   "notes": "Status is inside the applicant eVISA account (login required)."
+  },
+  {
+   "code": "TH",
+   "name_en": "Thailand",
+   "name_bn": "থাইল্যান্ড",
+   "flag": "🇹🇭",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Thai e-Visa",
+    "url": "https://www.thaievisa.go.th/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "e-Visa application no."
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "Thai e-Visa অ্যাকাউন্টে login করুন",
+    "আবেদনের status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Pending Document Check",
+    "Pending Approval",
+    "Approved"
+   ],
+   "notes": "Login-required applicant account."
+  },
+  {
+   "code": "SG",
+   "name_en": "Singapore",
+   "name_bn": "সিঙ্গাপুর",
+   "flag": "🇸🇬",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "ICA / MOM — Application Status",
+    "url": "https://www.ica.gov.sg/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "Application reference"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    },
+    {
+     "key": "dob",
+     "label_en": "Date of Birth",
+     "label_bn": "জন্ম তারিখ",
+     "required": true,
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+     "hint": "YYYY-MM-DD",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "ICA e-Service-এ যান",
+    "Reference ও passport দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Received",
+    "Processing",
+    "Outcome Ready"
+   ],
+   "notes": "Singpass/e-Service session flow; no public API."
+  },
+  {
+   "code": "IT",
+   "name_en": "Italy (Schengen / VFS)",
+   "name_bn": "ইতালি (শেনজেন / VFS)",
+   "flag": "🇮🇹",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "VFS Global — Track Application",
+    "url": "https://www.vfsglobal.com/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "VFS reference number"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "VFS tracking পেজে যান",
+    "Reference number ও passport-এর শেষাংশ দিয়ে track করুন"
+   ],
+   "statusSteps": [
+    "Submitted at VFS",
+    "Under Process at Embassy",
+    "Decision Made",
+    "Passport Returned"
+   ],
+   "notes": "VFS tracking is captcha/session protected. Same pattern works for other Schengen VFS countries."
+  },
+  {
+   "code": "US",
+   "name_en": "USA",
+   "name_bn": "আমেরিকা",
+   "flag": "🇺🇸",
+   "checkMode": "manual-captcha",
+   "portal": {
+    "name": "CEAC — Visa Status Check",
+    "url": "https://ceac.state.gov/CEACStatTracker/Status.aspx"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^AA[0-9A-Z]{8}$",
+     "hint": "AA দিয়ে শুরু, DS-160 confirmation"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "CEAC Status Check পেজে যান",
+    "Location, Application ID (AA…) দিন",
+    "Captcha নিজে পূরণ করুন"
+   ],
+   "statusSteps": [
+    "No Status",
+    "Administrative Processing",
+    "Issued",
+    "Refused"
+   ],
+   "notes": "CEAC requires a captcha; applicant checks directly."
+  },
+  {
+   "code": "GB",
+   "name_en": "United Kingdom",
+   "name_bn": "যুক্তরাজ্য",
+   "flag": "🇬🇧",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "UKVI / VFS Global",
+    "url": "https://www.gov.uk/check-uk-visa"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "GWF reference"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "VFS/TLS tracking অথবা UKVI অ্যাকাউন্টে login করুন",
+    "GWF reference দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Biometrics Done",
+    "Under Consideration",
+    "Decision Made",
+    "Passport Ready"
+   ],
+   "notes": "No public status API; account-based."
+  },
+  {
+   "code": "CA",
+   "name_en": "Canada",
+   "name_bn": "কানাডা",
+   "flag": "🇨🇦",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "IRCC — Application Status Tracker",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-status.html"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "UCI / application number"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "IRCC tracker-এ অ্যাকাউন্ট খুলুন/login করুন",
+    "Application number দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Biometrics",
+    "Background Check",
+    "Decision"
+   ],
+   "notes": "IRCC account required (GCKey/partner login)."
+  },
+  {
+   "code": "OM",
+   "name_en": "Oman",
+   "name_bn": "ওমান",
+   "flag": "🇴🇲",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Oman eVisa",
+    "url": "https://evisa.rop.gov.om/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "Application reference"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "Oman eVisa পোর্টালে যান",
+    "Reference দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Under Process",
+    "Approved",
+    "Issued"
+   ],
+   "notes": "Portal session flow."
+  },
+  {
+   "code": "KW",
+   "name_en": "Kuwait",
+   "name_bn": "কুয়েত",
+   "flag": "🇰🇼",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Kuwait MOI eVisa",
+    "url": "https://evisa.moi.gov.kw/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "Visa application number"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "Kuwait eVisa পোর্টালে যান",
+    "Application number দিয়ে enquiry করুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Under Review",
+    "Approved",
+    "Issued"
+   ],
+   "notes": "Portal session flow."
+  },
+  {
+   "code": "BH",
+   "name_en": "Bahrain",
+   "name_bn": "বাহরাইন",
+   "flag": "🇧🇭",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Bahrain eVisa (NPRA)",
+    "url": "https://www.evisa.gov.bh/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "eVisa reference"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "Bahrain eVisa পোর্টালে যান",
+    "Reference ও passport দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "In Process",
+    "Approved",
+    "Issued"
+   ],
+   "notes": "Portal session flow."
+  },
+  {
+   "code": "BD",
+   "name_en": "Bangladesh e-Visa",
+   "name_bn": "বাংলাদেশ ই-ভিসা",
+   "flag": "🇧🇩",
+   "checkMode": "portal-link",
+   "portal": {
+    "name": "Bangladesh e-Visa Portal",
+    "url": "https://visa.gov.bd/"
+   },
+   "fields": [
+    {
+     "key": "applicationId",
+     "label_en": "Application ID",
+     "label_bn": "অ্যাপ্লিকেশন আইডি",
+     "required": true,
+     "pattern": "^[A-Za-z0-9-]{6,}$",
+     "hint": "Application ID"
+    },
+    {
+     "key": "passport",
+     "label_en": "Passport Number",
+     "label_bn": "পাসপোর্ট নম্বর",
+     "required": true,
+     "pattern": "^[A-Za-z0-9]{6,12}$",
+     "hint": "e.g. A01234567",
+     "sensitive": true
+    }
+   ],
+   "steps": [
+    "visa.gov.bd পোর্টালে যান",
+    "Application ID দিয়ে status দেখুন"
+   ],
+   "statusSteps": [
+    "Submitted",
+    "Under Verification",
+    "Approved",
+    "Issued"
+   ],
+   "notes": "For foreign applicants to Bangladesh; portal flow."
+  }
+ ]
+}

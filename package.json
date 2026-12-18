@@ -1,0 +1,4 @@
+{ "name": "visa-tracker", "version": "0.1.0", "private": true,
+  "description": "Multi-country visa status tracker backend (zero dependencies)",
+  "scripts": { "start": "node server.js", "test": "node tests/backend.test.js" },
+  "engines": { "node": ">=18" } }

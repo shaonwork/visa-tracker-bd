@@ -1,0 +1,7 @@
+previews/
+data/
+color-concepts*.html
+color-concepts*.png
+node_modules/
+.env*
+.vercel/
