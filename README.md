@@ -63,7 +63,7 @@ GET  /api/admin/stats               -> header x-admin-token required
 ```
 
 - Validation per country (e.g. India `BGD…` id, USA `AA…` DS-160 id).
-- Per-IP rate limit on `/api/track` (30/min). Body size capped.
+- No IP rate limit by default — unlimited checks from one IP (set `RATE_LIMIT_PER_MIN` to re-enable a cap). Body size capped.
 - Passport numbers are **never stored or logged raw** — masked (`A0*****67`).
   History is saved only when the client sends `saveHistory: true`, masked only.
 
