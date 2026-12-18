@@ -519,7 +519,7 @@ function extractNumbers(text){
   const clean = String(text || "").toUpperCase().replace(/[^A-Z0-9\n ]/g, " ");
   const flat = clean.replace(/\s+/g, "");
   const found = {};
-  const bgd = flat.match(/BGD[A-Z0-9]{8,12}/);
+  const bgd = flat.match(/BGD[A-Z0-9]{9}/);
   if (bgd) found.applicationId = bgd[0];
   const pass = flat.match(/\b[A-Z][0-9]{8}\b/) || clean.match(/\b[A-Z][0-9]{8}\b/);
   if (pass) found.passport = pass[0];
