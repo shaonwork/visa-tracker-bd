@@ -43,7 +43,219 @@
     "Passport Ready at IVAC",
     "Delivered"
    ],
-   "notes": "Official enquiry page requires a captcha solved by the applicant; no public API. Integration point: lib/adapters/india.js — wire only an official, captcha-free endpoint if one is ever published."
+   "notes": "Official enquiry page requires a captcha solved by the applicant; no public API. Integration point: lib/adapters/india.js — wire only an official, captcha-free endpoint if one is ever published.",
+   "statusDictionary": [
+    {
+     "text": "Your visa is Processed and Printed",
+     "bn": "ভিসা অনুমোদিত ও ছাপা হয়ে গেছে",
+     "meaning": "সবচেয়ে ভালো খবর: ভিসা granted হয়েছে এবং পাসপোর্টে ভিসা স্টিকার ছাপাও হয়ে গেছে। এখন শুধু পাসপোর্ট হাতে পাওয়া বাকি।",
+     "printed": "yes",
+     "next": "IVAC PassTrack-এ ডেলিভারির ধাপ দেখুন। \"Ready for Delivery\" হলে ডেলিভারি রিসিট নিয়ে IVAC থেকে পাসপোর্ট সংগ্রহ করুন।",
+     "nextStage": "Ready for Delivery → Delivered From Center",
+     "warning": "পাসপোর্ট হাতে পাওয়ার আগে টিকিট কাটবেন না। পাওয়ার পর নাম, পাসপোর্ট নম্বর, ভিসার ধরন, মেয়াদ, entry সংখ্যা মিলিয়ে দেখুন।",
+     "keywords": [
+      "processed and printed",
+      "printed",
+      "process and printed"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Granted but Not-Printed",
+     "bn": "ভিসা অনুমোদিত, ছাপা বাকি",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত (granted) হয়ে গেছে, কিন্তু স্টিকার ছাপা এখনো হয়নি। এটি অনুমোদনেরই সংকেত — শুধু ছাপার ধাপ বাকি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন, সাধারণত অল্প সময়ের মধ্যে \"Processed and Printed\" হয়ে যায়। প্রতিদিন একবার করে check করলেই যথেষ্ট।",
+     "nextStage": "Processed and Printed → Ready for Delivery",
+     "warning": "ছাপা না হওয়া পর্যন্ত পাসপোর্ট সংগ্রহ করা যাবে না এবং ভ্রমণের তারিখ পাকা করবেন না।",
+     "keywords": [
+      "granted but not",
+      "not-printed",
+      "not printed",
+      "granted"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Under processing / Under process",
+     "bn": "প্রক্রিয়াধীন — এখনো সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি হাই কমিশনের কাছে বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয় — সিদ্ধান্ত এখনো হয়নি, ফাইল কাজের মধ্যে আছে।",
+     "printed": "no",
+     "next": "ধৈর্য ধরে অপেক্ষা করুন। বারবার check করলে দ্রুত হবে না; দিনে একবার দেখুন। অতিরিক্ত কাগজ চাওয়া হয়েছে কিনা খেয়াল রাখুন।",
+     "nextStage": "Granted but Not-Printed / Processed and Printed, অথবা সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "কেউ \"processing মানেই reject\" বললে বিশ্বাস করবেন না — এটি প্রচলিত ভুল ধারণা। টাকা দিয়ে দ্রুত করার প্রস্তাব প্রতারণা হতে পারে।",
+     "keywords": [
+      "under processing",
+      "under process",
+      "processing",
+      "in process"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Details entered by you could not be found",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া Application ID / পাসপোর্ট নম্বরে কোনো রেকর্ড মেলেনি। সাধারণত দুটি কারণ: নম্বর ভুল লেখা হয়েছে, অথবা আবেদনের তথ্য এখনো অনলাইন সিস্টেমে তোলা হয়নি (জমা দেওয়ার পর কিছুটা সময় লাগতে পারে)।",
+     "printed": "unknown",
+     "next": "BGD নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার দিন (অক্ষর O আর শূন্য 0 গুলিয়ে ফেলবেন না)। সদ্য জমা দিয়ে থাকলে ১–২ কর্মদিবস পর আবার চেষ্টা করুন।",
+     "nextStage": "তথ্য সিস্টেমে উঠলে Under processing ইত্যাদি দেখাবে",
+     "warning": "এটি reject হওয়ার সংকেত নয়। তবু বারবার না মিললে IVAC-তে যোগাযোগ করুন।",
+     "keywords": [
+      "could not be found",
+      "not found",
+      "no record",
+      "details entered"
+     ],
+     "tone": "info"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে হাই কমিশন আরো কাগজ দেখতে চেয়েছে। চাওয়া কাগজ জমা না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "কী কাগজ চাওয়া হয়েছে তা IVAC/অফিসিয়াল নির্দেশনা অনুযায়ী জেনে দ্রুত জমা দিন। দেরি করলে সিদ্ধান্তও পিছিয়ে যাবে।",
+     "nextStage": "কাগজ পাওয়ার পর আবার Under processing → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে মূল কাগজ/টাকা দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "more document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Received at Center (IVAC)",
+     "bn": "পাসপোর্ট IVAC সেন্টারে পৌঁছেছে",
+     "meaning": "আপনার পাসপোর্ট ও আবেদন IVAC সেন্টারে গ্রহণ করা হয়েছে — ডেলিভারি ট্র্যাকিংয়ের প্রথম ধাপ।",
+     "printed": "unknown",
+     "next": "পরের ধাপ \"Process Initiated\" আসা পর্যন্ত অপেক্ষা করুন।",
+     "nextStage": "Process Initiated / Under Process",
+     "warning": "এই ধাপ ভিসা অনুমোদনের কোনো সংকেত নয়, শুধু গ্রহণের প্রমাণ।",
+     "keywords": [
+      "received at center",
+      "received at centre"
+     ],
+     "tone": "info"
+    },
+    {
+     "text": "Process Initiated / Under Process (IVAC)",
+     "bn": "IVAC-তে প্রক্রিয়া শুরু হয়েছে",
+     "meaning": "পাসপোর্ট হাই কমিশনের দিকে পাঠানো/প্রক্রিয়া শুরু হয়েছে। মূল সিদ্ধান্ত এই সময়েই হয়।",
+     "printed": "unknown",
+     "next": "Indian Visa Online পোর্টালে মূল status (Granted/Printed কিনা) দেখুন; IVAC ধাপ শুধু পাসপোর্টের অবস্থান বলে।",
+     "nextStage": "Ready for Delivery",
+     "warning": "IVAC-এর \"Under Process\" আর পোর্টালের \"Under processing\" আলাদা জিনিস — দুটোই দেখুন।",
+     "keywords": [
+      "process initiated"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Ready for Delivery (IVAC)",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট IVAC সেন্টারে ফিরে এসেছে এবং সংগ্রহ করা যাবে। মনে রাখবেন: পাসপোর্ট ready মানেই ভিসা granted নয় — সিদ্ধান্ত যাই হোক, পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "ডেলিভারি তারিখে বা তার পরে ডেলিভারি রিসিট নিয়ে নিজে IVAC-তে যান। অনুমোদনপত্র (authorization) দিয়ে অন্য কেউ পাসপোর্ট তুলতে পারবে না।",
+     "nextStage": "Delivered From Center",
+     "warning": "ভিসা হয়েছে কিনা নিশ্চিত হতে Indian Visa Online status-এ \"Processed and Printed\" আছে কিনা দেখুন, অথবা পাসপোর্ট খুলে স্টিকার দেখুন।",
+     "keywords": [
+      "ready for delivery",
+      "ready for collection"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Delivered From Center (IVAC)",
+     "bn": "পাসপোর্ট হস্তান্তর হয়ে গেছে",
+     "meaning": "IVAC থেকে পাসপোর্ট সংগ্রহ করা হয়ে গেছে বলে সিস্টেমে উঠেছে।",
+     "printed": "unknown",
+     "next": "পাসপোর্টে ভিসা স্টিকার থাকলে সব তথ্য (নাম, নম্বর, ধরন, মেয়াদ, entry, stay) মিলিয়ে নিন।",
+     "nextStage": "ভ্রমণের প্রস্তুতি",
+     "warning": "আপনি সংগ্রহ না করে থাকলে অথচ Delivered দেখালে সঙ্গে সঙ্গে IVAC-তে যোগাযোগ করুন।",
+     "keywords": [
+      "delivered from center",
+      "delivered"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Dispatched / Sent to IVAC",
+     "bn": "পাসপোর্ট IVAC-র দিকে পাঠানো হয়েছে",
+     "meaning": "হাই কমিশন থেকে পাসপোর্ট IVAC সেন্টারের উদ্দেশে পাঠানো হয়েছে, পৌঁছালে Ready for Delivery হবে।",
+     "printed": "unknown",
+     "next": "PassTrack-এ Ready for Delivery হওয়া পর্যন্ত অপেক্ষা করুন, তারপর রিসিট নিয়ে যান।",
+     "nextStage": "Ready for Delivery",
+     "warning": "পাঠানো হয়েছে মানেই সেদিনই সংগ্রহ করা যাবে না — Ready হওয়া পর্যন্ত অপেক্ষা করুন।",
+     "keywords": [
+      "dispatched",
+      "sent to ivac",
+      "in transit"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "দুঃখজনকভাবে এই আবেদনে ভিসা দেওয়া হয়নি। পাসপোর্ট IVAC থেকে ফেরত পাবেন।",
+     "printed": "no",
+     "next": "পাসপোর্ট সংগ্রহ করুন। কারণ সাধারণত বিস্তারিত জানানো হয় না। কাগজপত্রের ঘাটতি শুধরে নতুন করে আবেদন করা যায়; মেডিকেল/জরুরি ক্ষেত্রে সঠিক কাগজসহ আবার চেষ্টা করুন।",
+     "nextStage": "নতুন আবেদন (যদি করেন)",
+     "warning": "\"টাকা দিলে reject উল্টে দেব\" — এমন প্রস্তাব প্রতারণা। কারো কথায় অতিরিক্ত টাকা দেবেন না।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Application Submitted / In Progress",
+     "bn": "আবেদন জমা হয়েছে",
+     "meaning": "আবেদন গৃহীত হয়েছে এবং প্রক্রিয়ার শুরুতে আছে।",
+     "printed": "no",
+     "next": "Under processing ধাপের দিকে এগোনোর অপেক্ষা করুন; মাঝে মাঝে status দেখুন।",
+     "nextStage": "Under processing",
+     "warning": "জমা হওয়া মানেই অনুমোদন নয় — সিদ্ধান্ত পর্যন্ত অপেক্ষা করতে হবে।",
+     "keywords": [
+      "submitted",
+      "in progress",
+      "application received"
+     ],
+     "tone": "info"
+    }
+   ],
+   "timelineDetails": [
+    {
+     "label": "Received at Center",
+     "bn": "IVAC-তে গৃহীত",
+     "desc": "পাসপোর্ট ও আবেদন IVAC সেন্টারে জমা হয়েছে।",
+     "duration": "জমার দিনই সাধারণত"
+    },
+    {
+     "label": "Process Initiated",
+     "bn": "প্রক্রিয়া শুরু",
+     "desc": "পাসপোর্ট হাই কমিশনের দিকে গেছে; মূল সিদ্ধান্ত এই ধাপে হয়।",
+     "duration": "কয়েক কর্মদিবস থেকে কয়েক সপ্তাহ (আনুমানিক, ভিসার ধরনভেদে বদলায়)"
+    },
+    {
+     "label": "Granted / Printed",
+     "bn": "অনুমোদন ও ছাপা",
+     "desc": "Indian Visa Online status-এ Granted but Not-Printed → Processed and Printed হলে ভিসা ছাপা শেষ।",
+     "duration": "Granted-এর পর সাধারণত অল্প সময়ে ছাপা হয় (আনুমানিক)"
+    },
+    {
+     "label": "Ready for Delivery",
+     "bn": "সংগ্রহের জন্য প্রস্তুত",
+     "desc": "পাসপোর্ট IVAC-তে ফিরেছে। Ready মানেই granted নয় — মূল status মিলিয়ে নিন।",
+     "duration": "Ready হওয়ার পর ডেলিভারি তারিখ থেকে সংগ্রহ"
+    },
+    {
+     "label": "Delivered From Center",
+     "bn": "হস্তান্তর সম্পন্ন",
+     "desc": "রিসিট দিয়ে নিজে পাসপোর্ট সংগ্রহ করেছেন।",
+     "duration": ""
+    }
+   ]
   },
   {
    "code": "SA",
@@ -92,7 +304,104 @@
     "Visa Issued",
     "Printed"
    ],
-   "notes": "Enquiry is behind the MOFA portal flow; no public API."
+   "notes": "Enquiry is behind the MOFA portal flow; no public API.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি KSA Visa / Enjazit-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "KSA Visa / Enjazit-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "QA",
@@ -133,7 +442,104 @@
     "Approved",
     "Issued"
    ],
-   "notes": "MOI inquiry is interactive on their portal; we link out rather than scrape."
+   "notes": "MOI inquiry is interactive on their portal; we link out rather than scrape.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Qatar MOI — Visa Inquiry-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Qatar MOI — Visa Inquiry-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "AE",
@@ -174,7 +580,104 @@
     "Approved",
     "Issued"
    ],
-   "notes": "ICP services require their own session flow."
+   "notes": "ICP services require their own session flow.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি ICP UAE — Visa Status-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "ICP UAE — Visa Status-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "MY",
@@ -215,7 +718,104 @@
     "Approved",
     "eVISA Issued"
    ],
-   "notes": "Status is inside the applicant eVISA account (login required)."
+   "notes": "Status is inside the applicant eVISA account (login required).",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Malaysia eVISA-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Malaysia eVISA-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "TH",
@@ -256,7 +856,104 @@
     "Pending Approval",
     "Approved"
    ],
-   "notes": "Login-required applicant account."
+   "notes": "Login-required applicant account.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Thai e-Visa-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Thai e-Visa-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "SG",
@@ -305,7 +1002,104 @@
     "Processing",
     "Outcome Ready"
    ],
-   "notes": "Singpass/e-Service session flow; no public API."
+   "notes": "Singpass/e-Service session flow; no public API.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি ICA / MOM — Application Status-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "ICA / MOM — Application Status-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "IT",
@@ -346,7 +1140,104 @@
     "Decision Made",
     "Passport Returned"
    ],
-   "notes": "VFS tracking is captcha/session protected. Same pattern works for other Schengen VFS countries."
+   "notes": "VFS tracking is captcha/session protected. Same pattern works for other Schengen VFS countries.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি VFS Global — Track Application-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "VFS Global — Track Application-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "US",
@@ -388,7 +1279,104 @@
     "Issued",
     "Refused"
    ],
-   "notes": "CEAC requires a captcha; applicant checks directly."
+   "notes": "CEAC requires a captcha; applicant checks directly.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি CEAC — Visa Status Check-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "CEAC — Visa Status Check-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "GB",
@@ -429,7 +1417,104 @@
     "Decision Made",
     "Passport Ready"
    ],
-   "notes": "No public status API; account-based."
+   "notes": "No public status API; account-based.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি UKVI / VFS Global-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "UKVI / VFS Global-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "CA",
@@ -470,7 +1555,104 @@
     "Background Check",
     "Decision"
    ],
-   "notes": "IRCC account required (GCKey/partner login)."
+   "notes": "IRCC account required (GCKey/partner login).",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি IRCC — Application Status Tracker-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "IRCC — Application Status Tracker-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "OM",
@@ -511,7 +1693,104 @@
     "Approved",
     "Issued"
    ],
-   "notes": "Portal session flow."
+   "notes": "Portal session flow.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Oman eVisa-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Oman eVisa-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "KW",
@@ -552,7 +1831,104 @@
     "Approved",
     "Issued"
    ],
-   "notes": "Portal session flow."
+   "notes": "Portal session flow.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Kuwait MOI eVisa-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Kuwait MOI eVisa-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "BH",
@@ -593,7 +1969,104 @@
     "Approved",
     "Issued"
    ],
-   "notes": "Portal session flow."
+   "notes": "Portal session flow.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Bahrain eVisa (NPRA)-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Bahrain eVisa (NPRA)-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   },
   {
    "code": "BD",
@@ -634,7 +2107,104 @@
     "Approved",
     "Issued"
    ],
-   "notes": "For foreign applicants to Bangladesh; portal flow."
+   "notes": "For foreign applicants to Bangladesh; portal flow.",
+   "statusDictionary": [
+    {
+     "text": "Under Process / In Progress",
+     "bn": "প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি",
+     "meaning": "আবেদনটি Bangladesh e-Visa Portal-এ বিবেচনাধীন আছে। এর মানে প্রত্যাখ্যান নয়; সিদ্ধান্ত এখনো হয়নি।",
+     "printed": "no",
+     "next": "অপেক্ষা করুন এবং মাঝে মাঝে অফিসিয়াল পোর্টালে status দেখুন। অতিরিক্ত কাগজ চাওয়া হলে দ্রুত দিন।",
+     "nextStage": "Approved / সিদ্ধান্ত অনুযায়ী অন্য status",
+     "warning": "ভিসা হাতে না পাওয়া পর্যন্ত টিকিট/হোটেলের অফেরতযোগ্য বুকিং করবেন না।",
+     "keywords": [
+      "under process",
+      "processing",
+      "in progress",
+      "under review",
+      "pending"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Approved / Granted / Visa Issued",
+     "bn": "ভিসা অনুমোদিত হয়েছে",
+     "meaning": "ভিসা দেওয়ার সিদ্ধান্ত হয়েছে। eVisa হলে ইমেইল/অ্যাকাউন্টে ভিসা কপি আসবে; স্টিকার ভিসা হলে পাসপোর্ট সংগ্রহ করতে হবে।",
+     "printed": "yes",
+     "next": "ভিসা কপি/স্টিকার পেয়ে নাম, পাসপোর্ট নম্বর, ধরন, মেয়াদ ও entry সংখ্যা মিলিয়ে নিন। ভুল থাকলে যাত্রার আগেই সংশোধনের জন্য যোগাযোগ করুন।",
+     "nextStage": "ভিসা হাতে পাওয়া → ভ্রমণ",
+     "warning": "অনুমোদনের খবর পেলেও ভিসা হাতে না পাওয়া পর্যন্ত বড় খরচের বুকিং পাকা করবেন না।",
+     "keywords": [
+      "approved",
+      "granted",
+      "issued",
+      "visa issued"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Ready for Collection / Passport Ready",
+     "bn": "পাসপোর্ট সংগ্রহের জন্য প্রস্তুত",
+     "meaning": "পাসপোর্ট ফেরত এসেছে এবং সংগ্রহ করা যাবে। পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সিদ্ধান্ত যাই হোক পাসপোর্ট ফেরত আসে।",
+     "printed": "unknown",
+     "next": "রিসিট/রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্র থেকে সংগ্রহ করুন; কেন্দ্রের নিয়ম আগে জেনে নিন।",
+     "nextStage": "Collected / Delivered",
+     "warning": "সংগ্রহের পর পাসপোর্ট খুলে ভিসা স্টিকার আছে কিনা ও তথ্য ঠিক আছে কিনা দেখুন।",
+     "keywords": [
+      "ready for collection",
+      "passport ready",
+      "ready for delivery",
+      "decision made"
+     ],
+     "tone": "good"
+    },
+    {
+     "text": "Additional Documents Required",
+     "bn": "অতিরিক্ত কাগজপত্র লাগবে",
+     "meaning": "সিদ্ধান্তের আগে আরো কাগজ/তথ্য চাওয়া হয়েছে। না দিলে আবেদন এগোবে না।",
+     "printed": "no",
+     "next": "Bangladesh e-Visa Portal-এর নির্দেশনা অনুযায়ী চাওয়া কাগজ দ্রুত জমা দিন।",
+     "nextStage": "কাগজ পাওয়ার পর আবার প্রক্রিয়াধীন → সিদ্ধান্ত",
+     "warning": "শুধু অফিসিয়ালভাবে চাওয়া কাগজই দিন; অচেনা কারো হাতে টাকা/মূল কাগজ দেবেন না।",
+     "keywords": [
+      "additional document",
+      "document required",
+      "pending document"
+     ],
+     "tone": "wait"
+    },
+    {
+     "text": "Rejected / Refused",
+     "bn": "ভিসা প্রত্যাখ্যাত হয়েছে",
+     "meaning": "এই আবেদনে ভিসা দেওয়া হয়নি।",
+     "printed": "no",
+     "next": "কারণ জানা গেলে ঘাটতি শুধরে নতুন আবেদন করুন। আপিলের সুযোগ আছে কিনা অফিসিয়াল নির্দেশনায় দেখুন।",
+     "nextStage": "নতুন আবেদন / আপিল (যদি প্রযোজ্য হয়)",
+     "warning": "\"টাকা দিলে ভিসা করিয়ে দেব\" ধরনের প্রস্তাব থেকে সাবধান থাকুন।",
+     "keywords": [
+      "rejected",
+      "refused",
+      "denied",
+      "refusal"
+     ],
+     "tone": "bad"
+    },
+    {
+     "text": "Not Found / No Record",
+     "bn": "তথ্য পাওয়া যাচ্ছে না",
+     "meaning": "দেওয়া নম্বরে রেকর্ড মেলেনি — নম্বর ভুল হতে পারে, অথবা তথ্য এখনো সিস্টেমে ওঠেনি।",
+     "printed": "unknown",
+     "next": "রেফারেন্স নম্বর ও পাসপোর্ট নম্বর হুবহু মিলিয়ে আবার চেষ্টা করুন; সদ্য জমা হলে কিছুদিন পর দেখুন।",
+     "nextStage": "রেকর্ড উঠলে মূল status দেখাবে",
+     "warning": "এটি প্রত্যাখ্যানের সংকেত নয়। বারবার না মিললে অফিসিয়াল কেন্দ্রে যোগাযোগ করুন।",
+     "keywords": [
+      "not found",
+      "no record",
+      "could not be found"
+     ],
+     "tone": "info"
+    }
+   ]
   }
  ]
 }

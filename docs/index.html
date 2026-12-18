@@ -147,6 +147,38 @@ footer h4{color:#fff;margin-bottom:10px}
 footer a{color:#cdeede;text-decoration:none;display:block;padding:3px 0;font-size:14.5px}
 footer a:hover{color:var(--gold)}
 .disclaimer{border-top:1px solid rgba(255,255,255,.14);margin-top:28px;padding-top:18px;font-size:13.5px;color:#9fc9b6}
+
+/* A-Z dictionary + decoder */
+.az-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.az-tools select,.az-tools input{flex:1;min-width:200px;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;font:inherit;font-size:15.5px;background:#fff;color:var(--ink)}
+.az-tools select:focus,.az-tools input:focus{border-color:var(--emerald);outline:none;box-shadow:0 0 0 4px rgba(0,168,120,.16)}
+.az-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:15px}
+.az-card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--emerald);border-radius:16px;padding:18px;text-align:left}
+.az-card.good{border-top-color:#0e9f6e}.az-card.wait{border-top-color:var(--gold)}.az-card.bad{border-top-color:#d64545}.az-card.info{border-top-color:#7fb8a4}
+.az-card .en{font-family:"Inter",sans-serif;font-weight:800;font-size:16px}
+.az-card .bn{font-weight:700;color:var(--green);margin:2px 0 8px}
+.az-card p{font-size:14.5px;color:var(--ink);margin-bottom:8px}
+.az-card .meta{font-size:13.5px;color:var(--muted)}
+.az-card .meta b{color:var(--ink)}
+.printed{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 11px;border-radius:99px;margin:4px 0 10px}
+.printed.yes{background:#dcf5e9;color:#067a4e}.printed.no{background:#fff3d6;color:#8a6200}.printed.unknown,.printed.na{background:#eef3f0;color:#557065}
+.warn{background:#fff8e6;border:1px solid #f0dfae;border-radius:11px;padding:10px 13px;font-size:13.5px;margin-top:9px}
+.decoder{background:#f7fdf9;border:1.5px solid #bfe3d2;border-radius:16px;padding:18px;margin:18px 0}
+.decoder h4{margin-bottom:4px}.decoder .dsub{color:var(--muted);font-size:14px;margin-bottom:12px}
+.decoder .drow{display:flex;gap:9px;flex-wrap:wrap}
+.decoder select,.decoder input{flex:1;min-width:210px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.decoder select:focus,.decoder input:focus{border-color:var(--emerald);outline:none;box-shadow:0 0 0 4px rgba(0,168,120,.16)}
+.decode-out{margin-top:14px}
+.decode-out .az-card{box-shadow:var(--shadow)}
+.checklist{list-style:none;margin:8px 0 16px}
+.checklist li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.checklist li .ck{color:var(--emerald);flex:none;font-weight:800}
+.timeline .tdesc{display:block;font-weight:500;color:var(--muted);font-size:14px;margin-top:2px}
+.timeline .tdur{display:inline-block;background:var(--mint);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700;color:var(--green);margin-top:5px}
+details.more{background:#fbfefc;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:11px}
+details.more summary{font-weight:800;cursor:pointer;color:var(--green)}
+details.more .inner{margin-top:10px}
+.unofficial{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
 @media(max-width:640px){
   .fields{grid-template-columns:1fr}
   .stamp.s2{display:none}.stamp.s1{top:auto;bottom:110px;right:5%}
@@ -172,6 +204,7 @@ footer a:hover{color:var(--gold)}
     <nav aria-label="প্রধান মেনু">
       <a href="#tracker">ট্র্যাকার</a>
       <a href="#countries">দেশসমূহ</a>
+      <a href="#az">স্ট্যাটাসের অর্থ A–Z</a>
       <a href="#how">কীভাবে কাজ করে</a>
       <a href="#faq">জিজ্ঞাসা</a>
     </nav>
@@ -242,6 +275,32 @@ footer a:hover{color:var(--gold)}
     <div class="hub" id="hub"></div>
   </section>
 
+
+  <section id="az">
+    <div class="sec-head">
+      <h2>স্ট্যাটাসের অর্থ A–Z</h2>
+      <p>অফিসিয়াল পোর্টালে যেই ইংরেজি লেখাটাই দেখুন না কেন — এখানে তার পুরো বাংলা মানে: ভিসা ছাপা হয়েছে কিনা, এরপর কী হবে, আর আপনার করণীয় কী।</p>
+    </div>
+    <div class="decoder" id="decoderStandalone">
+      <h4>🔍 স্ট্যাটাস ডিকোডার — লেখাটা বসান, মানে জানুন</h4>
+      <p class="dsub">পোর্টালে দেখা status-এর লেখাটা কপি করে বসান অথবা তালিকা থেকে বেছে নিন।</p>
+      <div class="drow">
+        <select id="azCountry" aria-label="দেশ বেছে নিন"></select>
+        <select id="azPick" aria-label="স্ট্যাটাস বেছে নিন"><option value="">— তালিকা থেকে স্ট্যাটাস বেছে নিন —</option></select>
+      </div>
+      <div class="drow" style="margin-top:9px">
+        <input id="azPaste" type="text" placeholder="অথবা পোর্টালের লেখাটা এখানে পেস্ট করুন, যেমন: Your visa is Processed and Printed" autocomplete="off">
+        <button type="button" class="btn-green" id="azDecodeBtn">মানে দেখুন</button>
+      </div>
+      <div class="decode-out" id="azDecodeOut" aria-live="polite"></div>
+    </div>
+    <div class="az-tools">
+      <input id="azSearch" type="search" placeholder="🔎 খুঁজুন — যেমন: printed, ready, processing, ছাপা, ডেলিভারি…" aria-label="স্ট্যাটাস খুঁজুন">
+    </div>
+    <div class="az-grid" id="azGrid"></div>
+    <p class="unofficial">ℹ️ এই ব্যাখ্যাগুলো আবেদনকারীদের সাধারণ অভিজ্ঞতার ভিত্তিতে তৈরি অনানুষ্ঠানিক গাইড — চূড়ান্ত ও নির্ভরযোগ্য তথ্য সবসময় অফিসিয়াল পোর্টালের লেখাটাই।</p>
+  </section>
+
   <section id="docs">
     <div class="sec-head">
       <h2>প্রয়োজনীয় কাগজপত্র</h2>
@@ -269,7 +328,7 @@ footer a:hover{color:var(--gold)}
       <details><summary>আমার পাসপোর্ট নম্বর কি সংরক্ষণ করা হয়?</summary><p>না, কাঁচা পাসপোর্ট নম্বর কখনো সংরক্ষণ বা লগ করা হয় না। ইতিহাস সংরক্ষণে রাজি হলে শুধু masked আকারে (যেমন A0*****67) থাকে।</p></details>
       <details><summary>কেন সরাসরি এখানেই স্ট্যাটাস দেখা যায় না?</summary><p>সরকারি ভিসা পোর্টালগুলোতে captcha বা নিজের অ্যাকাউন্ট login লাগে এবং তারা কোনো public API দেয় না। অন্যের হয়ে captcha সমাধান করা নিরাপদও নয়, বৈধও নয়। তাই আমরা তথ্য যাচাই করে আপনাকে সরাসরি অফিসিয়াল পেজে পৌঁছে দিই।</p></details>
       <details><summary>ভারতের ভিসায় কোন নম্বর লাগবে?</summary><p>আবেদন ফরমের BGD দিয়ে শুরু হওয়া Application ID (Web File Number) এবং পাসপোর্ট নম্বর। পাসপোর্ট ডেলিভারির অবস্থা IVAC PassTrack-এ একই তথ্যে দেখা যায়।</p></details>
-      <details><summary>স্ট্যাটাসে "Under Process" মানে কী?</summary><p>আবেদনটি এখনো প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি। "Granted/Printed" হলে ভিসা ছাপা হয়েছে, আর "Ready for Delivery" হলে IVAC থেকে পাসপোর্ট সংগ্রহ করা যাবে।</p></details>
+      <details><summary>স্ট্যাটাসে "Under Process" মানে কী?</summary><p>আবেদনটি এখনো প্রক্রিয়াধীন — সিদ্ধান্ত হয়নি, এর মানে প্রত্যাখ্যান নয়। "Granted but Not-Printed" মানে অনুমোদিত কিন্তু ছাপা বাকি, "Processed and Printed" মানে ছাপাও শেষ, আর "Ready for Delivery" হলে IVAC থেকে পাসপোর্ট সংগ্রহ করা যাবে (তবে ready মানেই ভিসা হয়েছে নয়)। সব status-এর বিস্তারিত মানে উপরের <a href="#az">স্ট্যাটাসের অর্থ A–Z</a> অংশে দেখুন।</p></details>
     </div>
   </section>
 </main>
@@ -336,6 +395,7 @@ async function loadCountries(){
   await selectCountry(selected, false);
   if (saved.length) Object.entries(saved[0].fields || {}).forEach(([k,v]) => { const i = $("#f_" + k); if (i) i.value = v; });
   renderRecent();
+  initAZ();
 }
 
 async function getDetail(code){
@@ -456,6 +516,10 @@ $("#trackForm").addEventListener("submit", async e => {
 function renderResult(c, d){
   const g = d.guidance || {};
   const when = new Date(d.checkedAt).toLocaleString("bn-BD");
+  const isIN = c.code === "IN";
+  const stages = (c.timelineDetails && c.timelineDetails.length)
+    ? c.timelineDetails.map((s,i) => ({ label: s.label, bn: s.bn, desc: s.desc, duration: s.duration, state: i === 0 ? "current" : "pending" }))
+    : (d.timeline || []).map(x => ({ label: x.label, state: x.state }));
   $("#result").innerHTML = `
     <div class="rhead"><span class="fl">${c.flag}</span>
       <div><h3>${esc(c.name_bn)} — ${esc(d.statusLabel_bn || "অফিসিয়াল পোর্টালে check করুন")}</h3>
@@ -464,8 +528,9 @@ function renderResult(c, d){
     </div>
     <div class="rbody">
       <div class="masked">${Object.entries(d.applicant || {}).map(([k,v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("")}</div>
-      <h4 style="margin-bottom:10px">স্ট্যাটাসের ধাপসমূহ</h4>
-      <ol class="timeline">${(d.timeline || []).map(t => `<li class="${t.state === "current" ? "current" : ""}">${esc(t.label)}${t.state === "current" ? " ← আপনি এখানে থেকে শুরু করবেন" : ""}</li>`).join("")}</ol>
+      <h4 style="margin-bottom:10px">পুরো যাত্রা — ধাপে ধাপে (A–Z)</h4>
+      <ol class="timeline">${stages.map(s => `<li class="${s.state === "current" ? "current" : ""}">${esc(s.label)}${s.bn ? " — " + esc(s.bn) : ""}${s.state === "current" ? " ← আপনি এখান থেকে শুরু করবেন" : ""}${s.desc ? `<span class="tdesc">${esc(s.desc)}</span>` : ""}${s.duration ? `<span class="tdur">⏱ ${esc(s.duration)}</span>` : ""}</li>`).join("")}</ol>
+      <p class="unofficial" style="text-align:left;margin:0 0 14px">সময়কালগুলো আনুমানিক ও অনানুষ্ঠানিক — ভিসার ধরন ও চাপ অনুযায়ী বদলাতে পারে।</p>
       <h4 style="margin-bottom:6px">এখন যা করবেন</h4>
       <ol class="steps">${(g.steps || c.steps || []).map(s => `<li>${esc(s)}</li>`).join("")}</ol>
       <div class="actions">
@@ -473,9 +538,51 @@ function renderResult(c, d){
         ${c.portal.deliveryUrl ? `<a class="btn-green" href="${esc(c.portal.deliveryUrl)}" target="_blank" rel="noopener">IVAC ডেলিভারি ট্র্যাকিং ↗</a>` : ""}
         <button type="button" class="btn-ghost" id="copyBtn">📋 সারাংশ কপি করুন</button>
       </div>
+      ${decoderHTML("res")}
+      <h4 style="margin:16px 0 4px">✅ এখন আপনার করণীয় চেকলিস্ট</h4>
+      <ul class="checklist">
+        <li><span class="ck">✓</span> অফিসিয়াল পোর্টালে status দেখে উপরের ডিকোডারে বসিয়ে মানে বুঝে নিন — ছাপা হয়েছে কিনা সেটাই মূল কথা।</li>
+        <li><span class="ck">✓</span> দিনে একবারের বেশি check করার দরকার নেই; বারবার দেখলে সিদ্ধান্ত দ্রুত হয় না।</li>
+        <li><span class="ck">✓</span> অতিরিক্ত কাগজ চাওয়া হয়েছে কিনা খেয়াল রাখুন — চাইলে দ্রুত জমা দিন।</li>
+        <li><span class="ck">✓</span> ভিসা হাতে না পাওয়া পর্যন্ত অফেরতযোগ্য টিকিট/হোটেল বুকিং করবেন না।</li>
+        <li><span class="ck">✓</span> "দ্রুত করে দেব" বলে টাকা চাইলে সাড়া দেবেন না — এটি প্রতারণার পরিচিত ধরন।</li>
+      </ul>
+      <details class="more"><summary>🛂 পাসপোর্ট সংগ্রহের নিয়ম</summary><div class="inner">
+        ${isIN ? `<ul class="checklist">
+          <li><span class="ck">✓</span> IVAC PassTrack-এ "Ready for Delivery" হলে ডেলিভারি তারিখে বা তার পরে যান।</li>
+          <li><span class="ck">✓</span> সঙ্গে ডেলিভারি রিসিট অবশ্যই নিন — Web File Number ফরমের বাঁ পাশে ও রিসিটে ছাপা থাকে।</li>
+          <li><span class="ck">✓</span> পাসপোর্ট নিজেকেই তুলতে হবে; অনুমোদনপত্র (authorization) দিয়ে অন্য কেউ তুলতে পারবে না।</li>
+          <li><span class="ck">✓</span> মনে রাখবেন: Ready for Delivery মানেই ভিসা granted নয় — মূল status-এ "Processed and Printed" মিলিয়ে নিন।</li>
+        </ul>` : `<ul class="checklist">
+          <li><span class="ck">✓</span> পোর্টালে Ready/Collection status এলে রিসিট বা রেফারেন্স নম্বর ও পরিচয়পত্র নিয়ে নির্ধারিত কেন্দ্রে যান।</li>
+          <li><span class="ck">✓</span> কেন্দ্রের সময় ও সংগ্রহের নিয়ম আগে অফিসিয়াল পোর্টালে দেখে নিন।</li>
+          <li><span class="ck">✓</span> পাসপোর্ট ready মানেই ভিসা অনুমোদিত নয় — সংগ্রহের পর স্টিকার/ভিসা কপি মিলিয়ে দেখুন।</li>
+        </ul>`}
+      </div></details>
+      <details class="more"><summary>🎉 ভিসা পাওয়ার পর যাচাই চেকলিস্ট</summary><div class="inner">
+        <ul class="checklist">
+          <li><span class="ck">✓</span> নামের বানান পাসপোর্টের সঙ্গে হুবহু মিলছে কিনা</li>
+          <li><span class="ck">✓</span> পাসপোর্ট নম্বর ঠিক আছে কিনা</li>
+          <li><span class="ck">✓</span> ভিসার ধরন/ক্যাটাগরি (ট্যুরিস্ট, মেডিকেল, বিজনেস ইত্যাদি) ঠিক কিনা</li>
+          <li><span class="ck">✓</span> মেয়াদ (validity) — কোন তারিখ থেকে কোন তারিখ পর্যন্ত</li>
+          <li><span class="ck">✓</span> কতবার ঢোকা যাবে (single / double / multiple entry)</li>
+          <li><span class="ck">✓</span> একবারে কতদিন থাকা যাবে (stay duration)</li>
+          <li><span class="ck">✓</span> ভুল পেলে যাত্রার আগেই IVAC/দূতাবাসে যোগাযোগ করুন — ভুল ভিসা নিয়ে বিমানবন্দরে আটকে যেতে পারেন।</li>
+        </ul>
+      </div></details>
+      <details class="more"><summary>💔 Reject হলে কী করবেন</summary><div class="inner">
+        <ul class="checklist">
+          <li><span class="ck">✓</span> পাসপোর্ট সংগ্রহ করুন; কারণ সাধারণত বিস্তারিত জানানো হয় না।</li>
+          <li><span class="ck">✓</span> কাগজপত্রের সম্ভাব্য ঘাটতি (আর্থিক প্রমাণ, উদ্দেশ্যের কাগজ, আগের ভ্রমণ ইতিহাস) শুধরে নতুন করে আবেদন করা যায়।</li>
+          <li><span class="ck">✓</span> মেডিকেল/জরুরি ক্ষেত্রে সঠিক ও সম্পূর্ণ কাগজসহ আবার চেষ্টা করুন।</li>
+          <li><span class="ck">✓</span> "টাকা দিলে reject উল্টে দেব / ভিসা গ্যারান্টি" — এমন প্রস্তাব প্রতারণা, টাকা দেবেন না।</li>
+        </ul>
+      </div></details>
+      <div class="warn">⚠️ সাধারণ ভুল: "Under processing মানেই reject" ভাবা, Ready for Delivery দেখেই ভিসা হয়েছে ধরে টিকিট কাটা, আর ভুল নম্বর দিয়ে "not found" দেখে ঘাবড়ে যাওয়া — তিনটিই ভুল ধারণা। প্রতিটি status-এর আসল মানে <a href="#az">A–Z তালিকায়</a> আছে।</div>
     </div>`;
   $("#result").style.display = "block";
   $("#result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  wireDecoder("res", () => c.statusDictionary || []);
   $("#copyBtn").addEventListener("click", async () => {
     const text = `${BRAND} — ${c.name_bn} ভিসা স্ট্যাটাস\n${Object.entries(d.applicant||{}).map(([k,v]) => k + ": " + v).join("\n")}\nঅফিসিয়াল পোর্টাল: ${g.portalUrl || c.portal.url}\nযাচাই: ${when}`;
     try { await navigator.clipboard.writeText(text); $("#copyBtn").textContent = "✓ কপি হয়েছে"; }
@@ -501,6 +608,92 @@ function clientTrack(c, fields){
     statusLabel_bn: c.checkMode === "manual-captcha" ? "অফিসিয়াল পোর্টালে নিজে check করুন (captcha লাগবে)" : "অফিসিয়াল পোর্টালে check করুন",
     source: c.portal.name,
     guidance: { portalUrl: c.portal.url, deliveryUrl: c.portal.deliveryUrl, steps: c.steps, note: c.notes } };
+}
+
+/* ---------- Status dictionary / decoder / A-Z ---------- */
+const PRINTED_BN = { yes:["🖨️ ভিসা ছাপা হয়েছে","yes"], no:["🖨️ এখনো ছাপা হয়নি","no"],
+  unknown:["🖨️ ছাপা হয়েছে কিনা এই ধাপে বোঝা যায় না","unknown"], na:["🖨️ ছাপার বিষয় নয়","na"] };
+let azCode = "IN", azDetail = null;
+
+function statusCard(e){
+  const pr = PRINTED_BN[e.printed] || PRINTED_BN.unknown;
+  return `<article class="az-card ${esc(e.tone || "info")}">
+    <div class="en">${esc(e.text)}</div>
+    <div class="bn">${esc(e.bn)}</div>
+    <span class="printed ${pr[1]}">${pr[0]}</span>
+    <p>${esc(e.meaning)}</p>
+    <p class="meta"><b>এখন আপনার করণীয়:</b> ${esc(e.next)}</p>
+    <p class="meta"><b>এর পরের ধাপ:</b> ${esc(e.nextStage)}</p>
+    ${e.warning ? `<div class="warn">⚠️ ${esc(e.warning)}</div>` : ""}
+  </article>`;
+}
+function decodeStatus(raw, dict){
+  const q = String(raw || "").toLowerCase().trim();
+  if (!q || !dict || !dict.length) return null;
+  let best = null, bestScore = 0;
+  for (const e of dict) {
+    let score = 0;
+    if (q.includes(e.text.toLowerCase())) score += 100;
+    for (const k of (e.keywords || [])) if (q.includes(k.toLowerCase())) score += 10 + k.length;
+    for (const w of ["printed","granted","process","ready","deliver","reject","refus","not found","document","approved","issued","received","dispatch"])
+      if (q.includes(w) && (e.text + " " + (e.keywords||[]).join(" ")).toLowerCase().includes(w)) score += 3;
+    if (score > bestScore) { bestScore = score; best = e; }
+  }
+  return bestScore > 0 ? best : null;
+}
+function decoderHTML(prefix){
+  return `<div class="decoder">
+    <h4>🔍 পোর্টালে কী লেখা দেখলেন? মানে জেনে নিন</h4>
+    <p class="dsub">অফিসিয়াল পোর্টালের status লেখাটা পেস্ট করুন অথবা তালিকা থেকে বেছে নিন — ছাপা হয়েছে কিনা, এরপর কী, সব বাংলায় পাবেন।</p>
+    <div class="drow">
+      <select id="${prefix}Pick" aria-label="স্ট্যাটাস বেছে নিন"><option value="">— তালিকা থেকে বেছে নিন —</option></select>
+      <input id="${prefix}Paste" type="text" placeholder="অথবা লেখাটা পেস্ট করুন…" autocomplete="off">
+      <button type="button" class="btn-green" id="${prefix}Btn">মানে দেখুন</button>
+    </div>
+    <div class="decode-out" id="${prefix}Out" aria-live="polite"></div>
+  </div>`;
+}
+function wireDecoder(prefix, getDict){
+  const pick = $("#" + prefix + "Pick"), paste = $("#" + prefix + "Paste"),
+        btn = $("#" + prefix + "Btn"), out = $("#" + prefix + "Out");
+  if (!pick) return;
+  const fill = () => { const d = getDict() || [];
+    pick.innerHTML = `<option value="">— তালিকা থেকে বেছে নিন —</option>` +
+      d.map((e,i) => `<option value="${i}">${esc(e.text)}</option>`).join(""); };
+  fill();
+  const show = entry => { out.innerHTML = entry ? statusCard(entry)
+    : `<div class="warn">এই লেখাটার মিল পাওয়া গেল না। লেখাটা হুবহু কপি করে আবার চেষ্টা করুন, অথবা তালিকা থেকে কাছাকাছি status বেছে নিন। নিচের <a href="#az">A–Z তালিকায়</a> খুঁজেও দেখতে পারেন।</div>`; };
+  pick.addEventListener("change", () => { if (pick.value !== "") show((getDict() || [])[+pick.value]); });
+  btn.addEventListener("click", () => show(decodeStatus(paste.value, getDict())));
+  paste.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); show(decodeStatus(paste.value, getDict())); } });
+  return fill;
+}
+async function renderAZ(){
+  azDetail = await getDetail(azCode);
+  const dict = azDetail.statusDictionary || [];
+  const q = ($("#azSearch").value || "").toLowerCase().trim();
+  const list = dict.filter(e => !q || (e.text + " " + e.bn + " " + e.meaning + " " + (e.keywords||[]).join(" ")).toLowerCase().includes(q));
+  $("#azGrid").innerHTML = list.length ? list.map(statusCard).join("")
+    : `<p style="color:var(--muted)">কিছু পাওয়া গেল না — অন্য শব্দে খুঁজুন, যেমন: printed, ready, processing।</p>`;
+  const pick = $("#azPick");
+  pick.innerHTML = `<option value="">— তালিকা থেকে স্ট্যাটাস বেছে নিন —</option>` +
+    dict.map((e,i) => `<option value="${i}">${esc(e.text)}</option>`).join("");
+}
+async function initAZ(){
+  azCode = selected;
+  $("#azCountry").innerHTML = countries.map(c =>
+    `<option value="${c.code}"${c.code === azCode ? " selected" : ""}>${c.flag} ${esc(c.name_bn)}</option>`).join("");
+  $("#azCountry").addEventListener("change", async e => { azCode = e.target.value; $("#azDecodeOut").innerHTML = ""; await renderAZ(); });
+  $("#azSearch").addEventListener("input", renderAZ);
+  $("#azPick").addEventListener("change", e => {
+    if (e.target.value !== "") $("#azDecodeOut").innerHTML = statusCard((azDetail.statusDictionary || [])[+e.target.value]);
+  });
+  const go = () => { const hit = decodeStatus($("#azPaste").value, azDetail ? azDetail.statusDictionary : []);
+    $("#azDecodeOut").innerHTML = hit ? statusCard(hit)
+      : `<div class="warn">এই লেখাটার মিল পাওয়া গেল না। হুবহু কপি করে আবার চেষ্টা করুন অথবা তালিকা থেকে বেছে নিন।</div>`; };
+  $("#azDecodeBtn").addEventListener("click", go);
+  $("#azPaste").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+  await renderAZ();
 }
 
 loadCountries().catch(() => {
