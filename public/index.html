@@ -246,12 +246,16 @@ details.more .inner{margin-top:10px}
       <div class="scan-tile">
         <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
         <div style="flex:1;min-width:210px">
-          <b>রিসিটের ছবি রাখুন (SCAN)</b>
-          <p>IVAC রিসিটের ছবি তুলে এখানে রাখলে নম্বর দেখে টাইপ করতে সুবিধা হবে। ছবি শুধু আপনার ফোনেই থাকে, কোথাও আপলোড হয় না। অটোমেটিক নম্বর পড়া (OCR) শীঘ্রই আসছে।</p>
+          <b>রিসিট স্ক্যান করুন (OCR)</b>
+          <p>ক্যামেরায় রিসিটের ছবি তুলুন বা গ্যালারি থেকে ছবি দিন — Application নম্বর আর Passport নম্বর অটোমেটিক পড়ে ফর্মে বসিয়ে দেবে। ছবি শুধু আপনার ফোনেই থাকে, কোথাও আপলোড হয় না।</p>
+          <p id="ocrStatus" style="font-weight:700;color:var(--green)"></p>
+          <div id="ocrFound" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div>
         </div>
         <img id="scanPreview" alt="রিসিটের ছবির প্রিভিউ" style="display:none">
-        <label class="btn-ghost" for="scanInput">📷 ছবি যোগ করুন</label>
-        <input type="file" id="scanInput" accept="image/*" capture="environment" hidden>
+        <label class="btn-ghost" for="scanCamera">📷 ক্যামেরায় তুলুন</label>
+        <input type="file" id="scanCamera" accept="image/*" capture="environment" hidden>
+        <label class="btn-ghost" for="scanInput">🖼️ ছবি আপলোড</label>
+        <input type="file" id="scanInput" accept="image/*" hidden>
       </div>
 
       <div class="recent" id="recent">
@@ -477,11 +481,84 @@ function renderRecent(){
   const cl = $("#clearSaved"); if (cl) cl.addEventListener("click", () => { localStorage.removeItem("vt_saved"); renderRecent(); });
 }
 
-$("#scanInput").addEventListener("change", e => {
-  const file = e.target.files[0]; if (!file) return;
+/* OCR: Tesseract.js loaded lazily from CDN; image never leaves the device. */
+let ocrWorkerPromise = null;
+function loadOcr(){
+  if (!ocrWorkerPromise) ocrWorkerPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload = () => resolve(window.Tesseract);
+    s.onerror = () => reject(new Error("ocr-load"));
+    document.head.appendChild(s);
+  });
+  return ocrWorkerPromise;
+}
+function preprocess(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(2, 1800 / Math.max(img.width, 1));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      const x = c.getContext("2d");
+      x.drawImage(img, 0, 0, c.width, c.height);
+      const d = x.getImageData(0, 0, c.width, c.height), px = d.data;
+      for (let i = 0; i < px.length; i += 4) {
+        let g = 0.299*px[i] + 0.587*px[i+1] + 0.114*px[i+2];
+        g = Math.max(0, Math.min(255, (g - 128) * 1.35 + 128)); // contrast boost
+        px[i] = px[i+1] = px[i+2] = g;
+      }
+      x.putImageData(d, 0, 0);
+      c.toBlob(b => resolve(b), "image/png");
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+function extractNumbers(text){
+  const clean = String(text || "").toUpperCase().replace(/[^A-Z0-9\n ]/g, " ");
+  const flat = clean.replace(/\s+/g, "");
+  const found = {};
+  const bgd = flat.match(/BGD[A-Z0-9]{8,12}/);
+  if (bgd) found.applicationId = bgd[0];
+  const pass = flat.match(/\b[A-Z][0-9]{8}\b/) || clean.match(/\b[A-Z][0-9]{8}\b/);
+  if (pass) found.passport = pass[0];
+  if (!found.applicationId) {
+    const generic = clean.match(/\b[A-Z]{2,4}[0-9]{6,12}\b/);
+    if (generic && generic[0] !== found.passport) found.applicationId = generic[0];
+  }
+  return found;
+}
+async function runOcr(file){
+  const status = $("#ocrStatus"), foundBox = $("#ocrFound");
   const img = $("#scanPreview");
   img.src = URL.createObjectURL(file); img.style.display = "block";
-});
+  foundBox.innerHTML = "";
+  status.textContent = "⏳ নম্বর পড়া হচ্ছে… প্রথমবার একটু সময় লাগতে পারে।";
+  try {
+    const [Tesseract, blob] = await Promise.all([loadOcr(), preprocess(file)]);
+    const { data } = await Tesseract.recognize(blob, "eng", {
+      logger: m => { if (m.status === "recognizing text") status.textContent = "⏳ নম্বর পড়া হচ্ছে… " + Math.round(m.progress * 100) + "%"; }
+    });
+    const found = extractNumbers(data.text);
+    const entries = Object.entries(found);
+    if (!entries.length) {
+      status.textContent = "⚠️ ছবি থেকে নম্বর পড়া যায়নি — আলোতে, সোজা করে, কাছ থেকে আবার তুলুন; নয়তো হাতে টাইপ করুন।";
+      return;
+    }
+    entries.forEach(([k, v]) => { const i = $("#f_" + k); if (i) i.value = v; });
+    foundBox.innerHTML = entries.map(([k, v]) =>
+      `<span style="border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:700">${k === "passport" ? "Passport" : "Application"}: ${esc(v)}</span>`).join("");
+    status.textContent = "✅ নম্বর ফর্মে বসানো হয়েছে — ভুল আছে কিনা মিলিয়ে দেখে তারপর চেক করুন।";
+    $("#tracker").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch {
+    status.textContent = "⚠️ OCR চালু করা যায়নি (ইন্টারনেট লাগবে প্রথমবার) — নম্বর হাতে টাইপ করুন।";
+  }
+}
+["scanInput", "scanCamera"].forEach(id => $("#" + id).addEventListener("change", e => {
+  const file = e.target.files[0]; if (file) runOcr(file);
+  e.target.value = "";
+}));
 
 $("#trackForm").addEventListener("submit", async e => {
   e.preventDefault();
