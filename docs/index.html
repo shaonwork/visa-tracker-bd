@@ -83,6 +83,9 @@ nav a:hover{background:rgba(255,255,255,.1);color:#fff}
 .recent ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap}
 .recent li button{border:1px solid var(--line);background:#fbfefc;border-radius:99px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
 .recent li button:hover{border-color:var(--emerald)}
+.recent li{display:flex;align-items:center;gap:2px}
+.recent .del{border:none;background:none;color:#b3261e;font-size:16px;cursor:pointer;padding:4px 6px;line-height:1}
+.recent .clearall{border:none;background:none;color:var(--muted,#5b6b62);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline}
 /* result */
 .result{display:none;margin-top:22px;border:1.5px solid #bfe3d2;border-radius:18px;overflow:hidden}
 .result .rhead{background:linear-gradient(120deg,var(--deep),var(--green));color:#fff;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -219,7 +222,7 @@ footer a:hover{color:var(--gold)}
       </div>
 
       <div class="recent" id="recent">
-        <h3>🕘 সাম্প্রতিক চেক (masked)</h3>
+        <h3>🕘 সংরক্ষিত তথ্য (এই ডিভাইসেই থাকে)</h3>
         <ul id="recentList"></ul>
       </div>
 
@@ -327,7 +330,11 @@ async function loadCountries(){
     `<a href="#tracker" data-foot="${c.code}">${c.flag} ${esc(c.name_bn)} ভিসা ট্র্যাকার</a>`).join("");
   document.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click", () => selectCountry(b.dataset.code, true)));
   document.querySelectorAll("[data-foot]").forEach(a => a.addEventListener("click", () => selectCountry(a.dataset.foot, false)));
+  const saved = loadSaved();
+  if (saved.length) { selected = saved[0].country; }
+  document.querySelectorAll(".cbtn").forEach(b => { const on = b.dataset.code === selected; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); });
   await selectCountry(selected, false);
+  if (saved.length) Object.entries(saved[0].fields || {}).forEach(([k,v]) => { const i = $("#f_" + k); if (i) i.value = v; });
   renderRecent();
 }
 
@@ -365,6 +372,8 @@ async function selectCountry(code, scroll){
   $("#docsFor").textContent = c.name_bn + " ভিসার জন্য সাধারণত যেসব কাগজ লাগে";
   $("#docsList").innerHTML = docs.map(d =>
     `<li><span class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg></span>${esc(d)}</li>`).join("");
+  const lastForCountry = loadSaved().find(r => r.country === code);
+  if (lastForCountry) Object.entries(lastForCountry.fields || {}).forEach(([k,v]) => { const i = $("#f_" + k); if (i && !i.value) i.value = v; });
   if (scroll) $("#tracker").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -378,18 +387,34 @@ function showErrors(errors){
   });
 }
 
+/* Saved entries: stored ONLY in this browser (localStorage), never sent to any server.
+   Last used entry auto-fills the form; tap a saved chip to refill; x deletes it. */
+function loadSaved(){ try { return JSON.parse(localStorage.getItem("vt_saved") || "[]"); } catch { return []; } }
+function storeSaved(list){ localStorage.setItem("vt_saved", JSON.stringify(list.slice(0, 20))); }
+function saveEntry(country, fields){
+  let list = loadSaved().filter(r => !(r.country === country && JSON.stringify(r.fields) === JSON.stringify(fields)));
+  list.unshift({ country, fields, at: new Date().toISOString() });
+  storeSaved(list); renderRecent();
+}
+function maskVal(v){ v = String(v || ""); return v.length <= 4 ? v : v.slice(0,2) + "•".repeat(Math.max(3, v.length-4)) + v.slice(-2); }
+async function fillEntry(entry, scroll){
+  await selectCountry(entry.country, scroll);
+  Object.entries(entry.fields || {}).forEach(([k,v]) => { const i = $("#f_" + k); if (i) i.value = v; });
+}
 function renderRecent(){
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem("vt_recent") || "[]"); } catch {}
+  const list = loadSaved();
   if (!list.length) { $("#recent").style.display = "none"; return; }
   $("#recent").style.display = "block";
-  $("#recentList").innerHTML = list.slice(0,6).map((r,i) => {
+  $("#recentList").innerHTML = list.slice(0,10).map((r,i) => {
     const c = countries.find(x => x.code === r.country);
-    return `<li><button type="button" data-recent="${i}">${c ? c.flag + " " + esc(c.name_bn) : r.country} · ${esc(Object.values(r.applicant||{}).join(" · "))}</button></li>`;
-  }).join("");
-  document.querySelectorAll("[data-recent]").forEach(b => b.addEventListener("click", () => {
-    const r = list[+b.dataset.recent]; selectCountry(r.country, true);
+    const label = Object.values(r.fields || {}).map(maskVal).join(" · ");
+    return `<li><button type="button" data-recent="${i}" title="ফর্মে বসান">${c ? c.flag + " " + esc(c.name_bn) : r.country} · ${esc(label)}</button><button type="button" class="del" data-del="${i}" aria-label="মুছে ফেলুন" title="মুছে ফেলুন">×</button></li>`;
+  }).join("") + `<li><button type="button" class="clearall" id="clearSaved">সব মুছে ফেলুন</button></li>`;
+  document.querySelectorAll("[data-recent]").forEach(b => b.addEventListener("click", () => fillEntry(list[+b.dataset.recent], true)));
+  document.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+    const l = loadSaved(); l.splice(+b.dataset.del, 1); storeSaved(l); renderRecent();
   }));
+  const cl = $("#clearSaved"); if (cl) cl.addEventListener("click", () => { localStorage.removeItem("vt_saved"); renderRecent(); });
 }
 
 $("#scanInput").addEventListener("change", e => {
@@ -420,10 +445,7 @@ $("#trackForm").addEventListener("submit", async e => {
     }
     if (!ok) { showErrors(d.errors); if (!d.errors) alert(d.error || "কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।"); return; }
     renderResult(c, d);
-    let list = []; try { list = JSON.parse(localStorage.getItem("vt_recent") || "[]"); } catch {}
-    list.unshift({ country: d.country, applicant: d.applicant, at: d.checkedAt });
-    localStorage.setItem("vt_recent", JSON.stringify(list.slice(0, 8)));
-    renderRecent();
+    saveEntry(selected, fields);
   } catch { alert("নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"); }
   finally {
     clearInterval(timer); load.style.display = "none";
